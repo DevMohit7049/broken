@@ -1,0 +1,31 @@
+<header class="header-nav"> 
+    <div>
+        <a href="{{ routes.root_url }}">
+            <img  
+              width="80"
+              height="50"
+              loading="lazy"
+              src="{{ 'nike.png' | asset_url }}" 
+            />
+        </a>
+    </div>
+    <div>
+        <ul class="middle-nav-link">
+            {% for link in menus.main-menu-1.links %}
+                <li>{{ link.title | link_to: link.url }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="right-nav-items">
+        <form action="{{ routes.search_url }}">
+            <input class="search-nav" placeholder="search" type="search">
+        </form>
+        <a>
+         <img 
+            width="40" 
+            height="40" 
+            loading="lazy" src="{{ 'bag.png' | asset_url }}">
+        </a>
+    </div>
+</header>

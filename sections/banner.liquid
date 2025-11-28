@@ -1,0 +1,83 @@
+
+<section>
+   <div class="banner-wrapper"> 
+      <div class="slide-text" id="text-1">Members Free Shiping</div>
+      <div class="slide-text" id="text-2">Save Up to 40%</div>
+      <div class="slide-text" id="text-3">Get Your Gear Faster</div>
+
+   </div>
+</section>
+
+<style>
+  .announcement-bar {
+      background:{{ section.settings.background }};
+      color:{{ section.settings.text_color }}
+   }
+  .slide-text{
+    position:absolute;
+    top:155px;
+    left:-150%;
+    transform:translate(0,-50%);
+    color:black;
+    padding:20px;
+    font-size:20px;
+    transition:left 0.5s ease-in-out;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    const text1 = document.getElementById("text1");
+    const text2 = document.getElementById("text2");
+    const text3 = document.getElementById("text3");
+
+    const texts = [text1,text2,text3];
+    let currentIndex = 0;
+
+    function slideToMiddle(elem){
+      element.style.left = '40%';
+    }
+
+    function resetPosition(elem){
+      element.style.left = '-100%';
+    }
+    
+    function slideText(){
+      resetPosition(texts[currentIndex]);
+      currentIndex = (currentIndex + 1) % texts.length;
+      slideToMiddle(currentIndex);
+    }
+
+    slideToMiddle(texts[currentIndex]);
+    setInterval(slideText,3000);
+  });
+</script>
+
+{% schema %}
+ 
+ {
+  "name": "Banner",
+   "settings": [
+      {
+      "type": "color",
+      "id": "background",
+      "label": "Background Color",
+      "default": "#F4F4F4"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+
+
+   ],
+   "presets": [
+     {
+       "name": "banner"
+     }
+   ]
+ }
+{% endschema %}

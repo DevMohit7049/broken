@@ -1,0 +1,84 @@
+{% if section.settings['show-announcement'] %}
+  <section>
+    <div class="announcement-bar">
+      <div class="announcement-bar-left-section">
+        {% if section.settings.image != blank %}
+          <img
+            width="40"
+            height="40"
+            loading="lazy"
+            src="{{ section.settings.image | image_url }}"
+          >
+        {% else %}
+          <img
+            width="40"
+            height="40"
+            loading="lazy"
+            src="{{ 'nike.png'| asset_url }}"
+          >
+        {% endif %}
+      </div>
+
+      <div class="announcement-bar-right-section">
+        <ul class="announcement-bar-inner-list">
+          <!-- Default links -->
+          <li><a href="#">Help</a></li>
+
+          {% if shop.customer_accounts_enabled %}
+            {% if customer %}
+              <li><a href="{{ routes.account_url }}">Account</a></li>
+            {% else %}
+              <li><a href="{{ routes.account_login_url }}">Sign in</a></li>
+            {% endif %}
+          {% endif %}
+
+          <!-- Custom blocks links -->
+          {% for block in section.blocks %}
+            <li>
+              <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+<style>
+  .announcement-bar {
+      background:{{ section.settings.background }};
+      color:{{ section.settings.text_color }}
+   }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show-announcement",
+      "label": "Show Announcement",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "pic image"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background Color",
+      "default": "#F4F4F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

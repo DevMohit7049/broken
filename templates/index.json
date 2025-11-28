@@ -1,0 +1,35 @@
+{
+    "sections":{
+         "banner":{
+            "type":"banner",
+            "settings":{}
+         },
+         "three-images":{
+            "type":"three-images",
+            "settings":{} 
+         },
+
+        // "more-info":{
+        //     "type":"more-info",
+        //     "settings":{},
+        // },
+
+        // "all-collection":{
+        //      "type":"all-collection",
+        //      "settings":{}
+        //  },
+         
+        // "all-product":{
+        //      "type":"all-product",
+        //      "settings":{}
+        //  }
+
+    },
+    "order":[ 
+    "banner",
+    "three-images",
+    // "more-info",
+    // "all-collection",
+    // "all-product"
+]
+  }
